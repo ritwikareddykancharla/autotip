@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTip — Autonomous Tipping for Creators</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow {
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        .grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        
+        .agent-message {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.5s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .typing::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-slate-950 text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                    <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">AutoTip</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+                <a href="#features" class="hover:text-white transition">Features</a>
+                <a href="#demo" class="hover:text-white transition">Demo</a>
+                <a href="https://github.com/ritwikareddykancharla/autotip" target="_blank" class="flex items-center gap-2 hover:text-white transition">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    GitHub
+                </a>
+            </div>
+            <button class="gradient-bg px-6 py-2 rounded-full font-semibold text-sm hover:opacity-90 transition pulse-glow">
+                Live Demo
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 grid-pattern">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl float"></div>
+            <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl float" style="animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium text-purple-300">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        Powered by Tether WDK + OpenClaw
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                        Tipping Made <br>
+                        <span class="gradient-text">Fully Automatic</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-400 max-w-lg">
+                        AutoTip is an autonomous agent that tips creators based on watch time, engagement, and your budget—zero clicks required.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button class="gradient-bg px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition flex items-center gap-2 glow">
+                            <i data-lucide="play" class="w-5 h-5"></i>
+                            Watch Demo
+                        </button>
+                        <button class="px-8 py-4 rounded-full font-semibold text-lg border border-white/20 hover:bg-white/5 transition flex items-center gap-2">
+                            <i data-lucide="code" class="w-5 h-5"></i>
+                            View Code
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-6 text-sm text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                            <span>Open Source</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                            <span>Self-Custodial</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                            <span>USDT Native</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Demo Card -->
+                <div class="relative">
+                    <div class="absolute inset-0 gradient-bg rounded-3xl blur-2xl opacity-20"></div>
+                    <div class="relative glass rounded-3xl p-6 border border-white/10 glow">
+                        <div class="flex items-center justify-between mb-4 pb-4 border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center">
+                                    <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">AutoTip Agent</p>
+                                    <p class="text-xs text-slate-400">Autonomous • Online</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <i data-lucide="wallet" class="w-4 h-4"></i>
+                                <span>50.00 USDT</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3" id="chat-messages">
+                            <div class="agent-message flex gap-3" style="animation-delay: 0.2s;">
+                                <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="bot" class="w-4 h-4 text-purple-300"></i>
+                                </div>
+                                <div class="glass rounded-2xl rounded-tl-none px-4 py-3 text-sm">
+                                    <p class="typing">Watching TechReviewer's stream...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-4 border-t border-white/10">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-400">Weekly Budget</span>
+                                <span class="font-semibold">45.00 / 50.00 USDT</span>
+                            </div>
+                            <div class="mt-2 h-2 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full w-[90%] gradient-bg rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">How It Works</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                    Set your rules. The agent handles the rest. Creators get paid instantly.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass rounded-2xl p-8 hover-lift">
+                    <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="settings" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">1. Set Your Rules</h3>
+                    <p class="text-slate-400">
+                        "Tip $5 after 10 minutes of watch time" or "Tip on every like + comment combo." Natural language setup.
+                    </p>
+                </div>
+                
+                <div class="glass rounded-2xl p-8 hover-lift">
+                    <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="eye" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">2. Agent Watches</h3>
+                    <p class="text-slate-400">
+                        OpenClaw monitors Rumble engagement in real-time. No browser extensions. No manual tracking.
+                    </p>
+                </div>
+                
+                <div class="glass rounded-2xl p-8 hover-lift">
+                    <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="send" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">3. Auto-Tip</h3>
+                    <p class="text-slate-400">
+                        WDK signs and sends USDT instantly. Creator gets notified. You get a receipt. Zero clicks.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="py-24 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">Built for the <br><span class="gradient-text">Agent Economy</span></h2>
+                    <p class="text-slate-400 text-lg mb-8">
+                        Not a script. Not a bot. A true autonomous agent that holds its own wallet, makes decisions, and settles value onchain.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="brain" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Autonomous Decision Making</h4>
+                                <p class="text-slate-400 text-sm">Agent evaluates engagement, checks budget, decides tip amount—no human approval needed.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Self-Custodial Security</h4>
+                                <p class="text-slate-400 text-sm">You control the keys. Agent signs with WDK. Funds never sit in a custodial pool.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="zap" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Instant Settlement</h4>
+                                <p class="text-slate-400 text-sm">USDT on Polygon. 2-second finality. Creator gets paid while they're still live.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="glass rounded-2xl p-6 border border-white/10">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                            <span class="text-sm font-semibold text-slate-400">AGENT CONFIGURATION</span>
+                            <span class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400">ACTIVE</span>
+                        </div>
+                        
+                        <div class="space-y-4 font-mono text-sm">
+                            <div class="p-4 rounded-lg bg-black/30 border border-white/5">
+                                <span class="text-purple-400">trigger:</span> <span class="text-green-400">"watch_time > 600s"</span>
+                            </div>
+                            <div class="p-4 rounded-lg bg-black/30 border border-white/5">
+                                <span class="text-purple-400">action:</span> <span class="text-green-400">"tip_usdt(amount=5.00)"</span>
+                            </div>
+                            <div class="p-4 rounded-lg bg-black/30 border border-white/5">
+                                <span class="text-purple-400">budget:</span> <span class="text-yellow-400">"50.00 USDT / week"</span>
+                            </div>
+                            <div class="p-4 rounded-lg bg-black/30 border border-white/5">
+                                <span class="text-purple-400">split:</span> <span class="text-blue-400">"80% creator, 20% collaborator"</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                            <div class="flex items-center gap-2 text-sm text-purple-300">
+                                <i data-lucide="activity" class="w-4 h-4 animate-pulse"></i>
+                                <span>AutoTip is monitoring 3 active streams...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Traction -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="glass rounded-3xl p-12 border border-white/10">
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl font-bold gradient-text mb-2">0</div>
+                        <div class="text-slate-400 text-sm">Existing Tipping Agents</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold gradient-text mb-2">80M+</div>
+                        <div class="text-slate-400 text-sm">Rumble Users</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold gradient-text mb-2">&lt;2s</div>
+                        <div class="text-slate-400 text-sm">Settlement Time</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold gradient-text mb-2">100%</div>
+                        <div class="text-slate-400 text-sm">Autonomous</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Video Section -->
+    <section id="demo" class="py-24 bg-slate-900/50">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">See It In Action</h2>
+            <p class="text-slate-400 text-lg mb-12">
+                Watch the agent detect engagement, make a decision, and settle payment—completely autonomously.
+            </p>
+            
+            <div class="relative aspect-video rounded-2xl overflow-hidden glass border border-white/10 glow">
+                <div class="absolute inset-0 flex items-center justify-center bg-black/40">
+                    <button class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center hover:scale-110 transition pulse-glow">
+                        <i data-lucide="play" class="w-8 h-8 text-white ml-1"></i>
+                    </button>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+                    <p class="text-sm text-slate-300">Demo Video • 2:34</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-6">Built for the <br><span class="gradient-text">Hackathon Galáctica</span></h2>
+            <p class="text-xl text-slate-400 mb-8">
+                AutoTip demonstrates how agents become economic infrastructure—autonomous systems that hold wallets, move money, and settle value onchain.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <div class="glass px-6 py-3 rounded-full flex items-center gap-2">
+                    <i data-lucide="award" class="w-5 h-5 text-yellow-400"></i>
+                    <span class="font-semibold">Tipping Bot Track</span>
+                </div>
+                <div class="glass px-6 py-3 rounded-full flex items-center gap-2">
+                    <i data-lucide="coins" class="w-5 h-5 text-green-400"></i>
+                    <span class="font-semibold">$5,000 Prize Pool</span>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://github.com/ritwikareddykancharla/autotip" target="_blank" class="gradient-bg px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition flex items-center gap-2 glow">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                    View on GitHub
+                </a>
+                <a href="https://rumble.com" target="_blank" class="px-8 py-4 rounded-full font-semibold text-lg border border-white/20 hover:bg-white/5 transition flex items-center gap-2">
+                    <i data-lucide="external-link" class="w-5 h-5"></i>
+                    Try on Rumble
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                    <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="font-bold text-lg">AutoTip</span>
+            </div>
+            
+            <div class="flex items-center gap-6 text-sm text-slate-400">
+                <a href="#" class="hover:text-white transition">Documentation</a>
+                <a href="#" class="hover:text-white transition">WDK</a>
+                <a href="#" class="hover:text-white transition">OpenClaw</a>
+                <span>© 2026 AutoTip</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Animated chat messages
+        const messages = [
+            { icon: 'eye', text: 'Detected: 10 min watch time on TechReviewer', delay: 2000 },
+            { icon: 'brain', text: 'Evaluating: Budget OK ($45/50 remaining)', delay: 4000 },
+            { icon: 'check-circle', text: 'Decision: Tip $5.00 USDT', delay: 6000 },
+            { icon: 'send', text: 'Transaction signed: 0x7a3f...9d2e', delay: 8000 },
+            { icon: 'party-popper', text: 'TechReviewer received $5.00!', delay: 10000 }
+        ];
+        
+        const chatContainer = document.getElementById('chat-messages');
+        
+        messages.forEach((msg, index) => {
+            setTimeout(() => {
+                const div = document.createElement('div');
+                div.className = 'agent-message flex gap-3';
+                div.style.animationDelay = '0.1s';
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="${msg.icon}" class="w-4 h-4 text-purple-300"></i>
+                    </div>
+                    <div class="glass rounded-2xl rounded-tl-none px-4 py-3 text-sm">
+                        <p>${msg.text}</p>
+                    </div>
+                `;
+                chatContainer.appendChild(div);
+                lucide.createIcons();
+            }, msg.delay);
+        });
+    </script>
+</body>
+</html>
